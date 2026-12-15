@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风从桥上来 · 电吉他零基础 26 周跟练课</title>
+<style>
+:root{--ink:#142f36;--dark:#102f35;--sea:#006d64;--light:#e5f2ec;--rust:#aa4522;--sun:#ffb375;--edge:#cedbd6;--muted:#46646a;--paper:#fbfbf6;--num:'Avenir Next','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f1f4ef;font:16px/1.65 'PingFang SC','Microsoft YaHei',sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{font-weight:650}h1,h2,h3{line-height:1.35}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+button,select{cursor:pointer;background:white;border:1px solid #c0ccc7;border-radius:9px;min-height:43px;padding:7px 13px;max-width:100%}
+button:hover,select:hover{border-color:var(--sea);background:#eff9f3}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e4963f;outline-offset:3px}
+a{color:var(--sea)}button.primary{background:var(--sea);color:white;border-color:var(--sea);font-weight:600;min-width:120px}button.primary:hover{background:#00544c}
+small,.sub{font-size:14px;color:var(--muted)}
+#book{display:none}main{max-width:1070px;margin:0 auto;padding:24px 22px 50px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fbfbf4;background:var(--dark);padding:24px 30px;border-radius:18px;position:relative;overflow:hidden}
+.banner svg{position:absolute;height:100%;right:0;top:0;opacity:.9}
+.banner>*:not(svg){position:relative}
+.banner h1{font-size:clamp(24px,3.8vw,36px);margin:4px 0}
+.banner p{font-size:14px;color:#d7e8df}
+.eyebrow{font:700 12px/1.6 var(--num);letter-spacing:2px;color:var(--sea)}
+.banner .eyebrow{color:var(--sun)}
+#preview{border:none;background:#ffe0b9;color:var(--dark);font-weight:650}
+.panel{border:1px solid #dbe3dd;background:#fff;border-radius:16px;margin:16px 0;padding:22px 26px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+#week{font-weight:600;background:var(--light);border-color:transparent}
+#lesson{margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+#lesson h3,.guide h3{font-size:16px;color:var(--sea);margin-bottom:5px}
+#goal,.highlight{color:var(--rust);font-weight:600}
+.guide{margin-top:14px;border-top:1px solid var(--edge);padding-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--sea)}
+details[open] summary{margin-bottom:10px}details p+p{margin-top:7px}
+h2{font-size:22px}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+.ctrl{margin:14px 0;gap:10px 18px}
+.ctrl label,.ctrl .row{display:flex;align-items:center;gap:7px}
+input[type=checkbox]{width:19px;height:19px;margin:0}
+#tempo{width:145px}#bpm{font:700 17px var(--num);font-variant-numeric:tabular-nums;color:var(--sea);min-width:33px;text-align:center}
+#speed button{width:35px;min-height:38px;padding:0;font-size:19px}#lo,#hi{min-width:60px}
+#status{padding:9px 13px;background:var(--light);color:var(--sea);font-weight:600;border-radius:8px;min-height:44px}
+#score,.printscore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#score{margin:15px 0}
+.bar{display:block;width:100%;height:auto}#score .bar{border:1px solid #dce4df;border-radius:9px}
+.bar .cursor{opacity:0;fill:#ffdcad}.bar .on{opacity:1}
+#score .current{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+#legend{margin-top:12px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tabs button{font-size:14px;min-height:40px}
+.bigguide{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+.bigguide section{min-width:0}.bigguide svg{max-width:100%;height:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+#grid button{text-align:left;font-size:14px}#grid .chosen{background:var(--light);border-color:var(--sea)}
+@media(max-width:730px){
+main{padding:10px 10px 32px}.panel{padding:15px;margin:10px 0}.banner{padding:18px;align-items:flex-start;flex-direction:column}.banner svg{opacity:.28}
+#lesson,.bigguide,#score{grid-template-columns:1fr}.row{gap:8px}#week{width:100%;font-size:15px}#speed,#range{width:100%}
+#tempo{flex:1;min-width:50px}#speed button{width:40px;min-height:42px}.ctrl{gap:13px}#song{width:100%}#status{font-size:14px}
+#score{gap:6px} #grid{grid-template-columns:1fr}h2{font-size:20px}
+}
+@page{size:A4;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{margin:0;background:#fff;font:15px/1.58 'PingFang SC','Microsoft YaHei',sans-serif}
+ main{display:none}
+ #book{display:block}
+ .sheet{width:210mm;height:296.7mm;break-after:page;padding:11mm 14mm 13mm;position:relative}
+ .sheet:last-child{break-after:auto}
+ .ph,.pf{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:12px;color:var(--sea);line-height:1.4}
+ .ph{padding-bottom:11px;border-bottom:2px solid var(--sea);margin-bottom:21px}
+ .ph .eyebrow{font-size:12px;letter-spacing:1.4px}
+ .pf{position:absolute;bottom:9mm;left:14mm;right:14mm;padding-top:8px;border-top:1px solid #b1c8c2;color:var(--muted)}
+ .sheet h1{font-size:32px;font-weight:700;letter-spacing:.3px;margin-bottom:7px}
+ .sheet h2{font-size:20px;margin:20px 0 9px;color:var(--sea)}
+ .sheet h3{font-size:16px;color:var(--sea);margin:0 0 4px}
+ .sheet p{margin:0 0 6px}
+ .sheet .deck{font-size:16px;line-height:1.6;color:var(--muted);margin:0 0 17px}
+ .sheet .banner{border-radius:0;display:block;padding:32px 25px 28px;margin-bottom:18px}
+ .sheet .banner svg{width:53%;height:auto;bottom:0;top:auto}
+ .sheet .banner h1{font-size:34px;margin-top:4px}.sheet .banner p{font-size:15px;margin:0}
+ .sheet .half{display:grid;grid-template-columns:1fr 1fr;gap:15px 22px}
+ .sheet .half svg{width:100%;display:block}
+ .sheet .note{background:#e9f4ec;padding:13px 16px;margin-top:16px;break-inside:avoid}
+ .sheet .warm{background:#fff1e1}.warm b,.warm h3{color:var(--rust)}
+ .sheet .note p:last-child{margin:0}
+ .sheet .simple{display:grid;grid-template-columns:100px 190px 1fr;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid #d9e3df;font-size:14px}
+ .sheet .simple b{font-size:15px}
+ .sheet .simple span:first-child{color:var(--rust);font-weight:600}
+ .sheet .entry{grid-template-columns:100px 116px 1fr}
+ .sheet .check{color:var(--sea);font-size:14.5px;margin:4px 0 0}
+ .sheet .weekrow{display:grid;grid-template-columns:67px 1fr;gap:12px;border-top:1px solid #c8d7d2;padding:16px 0;line-height:1.55}
+ .weekrow .nr{font:700 34px/1.2 var(--num);color:var(--sea)}
+ .nr small{display:block;color:var(--muted);letter-spacing:2px;font-size:11px}
+ .weekrow h3{color:var(--ink);font-size:18px}
+ .sheet .weekrow p{margin:2px 0 0}
+ .weekrow .tag{color:var(--rust);font-weight:600;font-size:13px;white-space:nowrap}
+ .sheet .fiver .weekrow{font-size:14px;padding:10px 0;line-height:1.5}
+ .sheet .fiver .check{font-size:14px}
+ .sheet .fiver .note{font-size:14px;margin-top:10px}
+ .sheet .fiver h3{font-size:17px}
+ .stages{display:flex;gap:6px;margin:0 0 14px}
+ .stages span{font:600 13px/2 var(--num);background:#edf4ee;color:var(--sea);flex:1;text-align:center}
+ .stages .active{background:var(--sea);color:#fff}
+ .sheet .printscore{gap:8px 12px}
+ .sheet .printscore svg{width:100%;border:1px solid #d8e4de}
+ .sheet .miniature svg{height:124px}.sheet .full svg{height:105px}
+ .sheet .full{gap:7px 12px}
+ .sheet .scoretitle{display:flex;align-items:baseline;justify-content:space-between}
+ .sheet .scoretitle h2{margin:12px 0 9px}
+ .sheet .scoretitle b{font:700 15px var(--num);color:var(--rust)}
+ .sheet .logrow{display:grid;grid-template-columns:56px 114px 64px 64px auto;align-items:center;line-height:29px;min-height:29px;border-bottom:1px solid #c9d8d3;font-size:13.5px}
+ .sheet .logrow b{text-align:center;font-family:var(--num);color:var(--sea)}
+ .sheet .logrow:first-child{background:var(--light);color:var(--sea);font-weight:600}
+ .logrow .squares{display:flex;gap:7px}.squares i{height:11px;width:11px;border:1px solid #8aa7a1}
+ .logrow .squares i:last-child{border-style:dashed}
+ .sheet .logrow.last{border-color:var(--sea)}
+ .sheet .logrow span+span{border-left:1px solid #d5e3de;min-height:22px;padding-left:8px}
+ .sheet .short{font-size:14px;color:var(--muted)}
+}
+#pages{font-size:13px}
+#start .highlight{grid-column:1/-1}
+@media(max-width:460px){
+ #before,#after{padding:5px 9px;font-size:14px}
+ #pages{font-size:12px}
+ .banner svg{opacity:.18} .banner p{font-size:13px}
+}
+@media print{
+ .sheet:is(:nth-child(1),:nth-child(2),:nth-child(9)) .simple{padding:5px 2px}
+ .sheet:nth-child(1) .banner{padding:26px 24px 22px}
+ .sheet:is(:nth-child(2),:nth-child(9)) .content{font-size:14px;line-height:1.5}
+ .sheet:is(:nth-child(2),:nth-child(9)) .half{row-gap:8px}
+ .sheet:is(:nth-child(2),:nth-child(9)) .simple{font-size:14px;line-height:1.45}
+ .sheet:is(:nth-child(2),:nth-child(9)) .note{padding:9px 13px;margin-top:10px}
+ .sheet:is(:nth-child(2),:nth-child(9)) h2{font-size:19px;margin:11px 0 6px}
+ .sheet:is(:nth-child(2),:nth-child(9)) .deck{margin-bottom:13px}
+ .sheet:nth-child(2) .printscore svg{height:124px}
+ .sheet:nth-child(9) .simple {padding-block:4px}
+ .sheet .miniature svg{height:120px}
+ .sheet .full svg{height:98px}
+ .sheet .logrow{line-height:25.5px;min-height:25.5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="banner">
+<div><div class="eyebrow">ELECTRIC GUITAR &nbsp; / &nbsp; 26 WEEKS</div><h1>从第一声到第一首 Solo</h1><p>流行摇滚　·　每周 5 天主课 ＋ 1 天选练　·　每天 45–60 分钟</p></div>
+<button id="preview">试听毕业曲《风从桥上来》</button>
+</header>
+<section class="panel">
+<div class="row spread"><select id="week" aria-label="选择学习周"></select><div class="row"><button id="prev">上周</button><button id="next">下周</button></div></div>
+<div id="lesson"></div>
+<p id="goal"></p>
+<details class="guide" id="help"><summary>第一次拿琴 · 调音、持琴和认谱</summary><div id="start" class="bigguide"></div></details>
+<details class="guide"><summary>这一阶段哪里容易出错？</summary><div id="coach"></div></details>
+<details class="guide"><summary>今天怎么分配 45 分钟？</summary><div id="routine"></div></details>
+</section>
+<section class="panel" id="room">
+<div class="row spread"><div class="row"><h2>跟练室</h2><button id="reloadWeek" hidden>回到本周练习</button></div><select id="song" aria-label="练习曲目"></select></div>
+<div id="presets" class="tabs"></div>
+<p class="sub" id="tips"></p>
+<div class="row ctrl">
+<div id="range" class="row">小节<select id="lo" aria-label="开始小节"></select>至<select id="hi" aria-label="结束小节"></select></div>
+<div class="row" id="speed"><button id="minus" aria-label="减速两拍">−</button><label for="tempo"><output id="bpm"></output> BPM</label><input id="tempo" aria-label="速度" type="range" min="40" max="110" value="60"><button id="plus" aria-label="加速两拍">＋</button></div>
+</div>
+<div class="row ctrl">
+<button id="play" class="primary">▶　开始</button>
+<select id="mix" aria-label="播放模式"><option value="all">示范 ＋ 伴奏</option><option value="lead">单听吉他</option><option value="band">只听伴奏</option><option value="click">纯节拍器</option></select>
+<label><input type="checkbox" id="loop" checked>循环</label><label><input type="checkbox" id="tick" checked>拍点声</label>
+</div>
+<div id="status">先听四拍，再从第 1 拍进入。</div>
+<div id="score"></div>
+<p class="sub" id="legend">最上面是最细的 1 弦。数字是品位，0 为空弦。同一列一起弹。每拍均分为两格，延音不再拨，“休”要停音。循环只在首次预备四拍。</p>
+</section>
+<section class="panel">
+<details><summary>指板地图、和弦按法和技巧示范说明</summary><div class="bigguide" id="ref"></div></details>
+<details class="guide"><summary>浏览全部 26 周</summary><div id="grid"></div></details>
+</section>
+<p class="sub">标准六弦电吉他 · 合成音示范 · 离线可用。切换周次自动载入练习。浏览器允许时会记住周次。打印本页可得到完整课程手册。</p>
+</main>
+<div id="book"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i), pad=n=>String(n).padStart(2,'0');
+const chords={Am:'x02210',Fmaj7:'xx3210',C:'x32010',G:'320003',A5:'x02xxx',F5:'13xxxx',C5:'x35xxx',G5:'35xxxx'};
+const fingers={Am:'x02310',Fmaj7:'xx3210',C:'x32010',G:'210003',A5:'x01xxx',F5:'13xxxx',C5:'x13xxx',G5:'13xxxx'};
+const prog='Am Fmaj7 C G', cycle=prog+' '+prog+' '+prog+' Am Fmaj7 G Am';
+function piece(name,bpm,band,lines,tips){
+ const bars=lines.split('|').map(line=>line.trim().split(/\s+/)),harmony=band?band.split(' '):bars.map(()=>'');
+ if(bars.some(b=>b.length!==8)||harmony.length!==bars.length)throw Error('小节长度 '+name);
+ return {name,bpm,bars,harmony,tips,band:!!band};
+}
+const songs={
+ open:piece('01　空弦 · 每拍一拨',60,'','10 . 10 . 10 . 10 . |10 . 10 . 10 . 10 .','只拨最细的弦。听到四下预备声后，一拍轻轻向下拨一下。'),
+ one:piece('02　《窗边》· 单弦旋律',56,'Em D C Am','10 . 10 . 13 . 15 . | 15 . . . 13 . r . | 10 . 13 . 15 . 13 . | 15 . . . . . r .','全曲只用 1 弦。食指按 3 品，无名指按 5 品。先数完长音，再轻触琴弦收住声音。'),
+ cross:piece('03　两根弦的对话',56,'','20 . 23 . 10 . 13 . | 10 . 23 . 20 . r .','2 弦换到 1 弦时，刚弹完的那根弦要停住。先慢到可以提前看见下一音。'),
+ eight:piece('04　每拍两音 · 交替拨弦',50,'','10 10 10 10 10 10 10 10 | 20 20 20 20 10 10 10 10','每个数字都拨一次。数“一、和、二、和、三、和、四、和”，数字拍向下，“和”向上。'),
+ mini:piece('05　《末班车》· 8 小节小曲',64,'Em C G D Em C D Em',
+ '10 . 13 . 10 . 23 . |21 . . . 23 . 10 . |13 . 13 . 10 . 23 . |23 . . . . . r . |10 . 13 . 10 23 20 . |21 . 23 . 10 . . . |23 . 12 . 10 . 23 . |10 . . . . . r .',
+ '用 1、2 弦。食指管 1 品，中指管 2 品，无名指管 3 品。第 5 小节第 3 拍有两个音。'),
+ power:piece('06　摇滚双音 · 两弦和弦',60,prog,'A5 . . . A5 . . . |F5 . . . F5 . . . |C5 . . . C5 . . . |G5 . . . G5 . . .','每小节只扫标数字的两根弦，第 1、3 拍各向下一次。上方和弦名代表乐队和声，吉他只弹根音和五度音。'),
+ chord:piece('07　开放和弦 · 四小节伴奏',60,prog,'Am . . . Am . . . |Fmaj7 . . . Fmaj7 . . . |C . . . C . . . |G . . . G . . .','一小节换一次和弦。先只扫第 1 拍，熟了再加第 3 拍。按法见下方指板说明。'),
+ scale:piece('08　A 小调五声音阶 · 常用区',56,'','47 . 35 . 37 . 25 . |28 . 15 . 18 . r . |18 . 15 . 28 . 25 . |37 . 35 . 47 . r .','从低音 A 走到高音 C 再回来。5 品食指，7 品无名指，8 品小指。一次只练相邻两个音。'),
+ link:piece('09　连音 · 同弦两个品',52,'','35 . 37 . 35 . r . |25 . 28 . 25 . r .','示范逐音弹，供对照音高和节奏。第一小节试滑音，第二小节试击弦和勾弦。动作见下方技巧说明。'),
+ bend:piece('10　选修 · 推弦听音',52,'','28 . . . 28 . . . |27 . 28 . . . r .','第一小节听 2 弦 8 品的 G。第二小节先正常弹，再试着从 7 品推到同样的 G。示范提供目标音，不要求必须会推弦。'),
+ solo:piece('11　《风从桥上来》· 毕业 Solo',76,cycle,
+ '25 . 28 . 15 . . . |18 . 15 . . . r . |28 . 25 . 37 . 25 . |37 . . . 28 . r . |25 . 28 15 18 . 15 . |15 . . . 28 . 25 . |35 . 37 . 25 37 35 . |37 . . . . . r . |15 . 15 18 15 . 28 . |15 . . . 18 . . . |18 . 15 28 25 . 28 . |37 . 25 . 28 . r . |25 . 28 . 15 . . . |18 . 15 . 28 . 15 . |28 . 25 . 37 . 35 37 |47 . . . . . . .',
+ '四句话，每句 4 小节。先唱开头的 E、G、A。第 13 小节重现主题，尾声改为 G → Am，最后的低音 A 留满四拍。')
+};
+const stages=[
+[1,4,'让每个音都清楚','看懂六线谱，跟四拍弹完第一首小曲。','把旋律哼出来','先听《窗边》一遍。第二遍只唱“哒”，用手拍四下。第三遍才拿拨片。最后一拍没声音时，手还要继续打拍。','空弦清楚，按下去却发闷','指尖往靠琴身一侧的品丝挪一点，别压在线上。轻轻按到刚好发声，松开手腕再试。'],
+[5,8,'从单音到一首小曲','把 8 小节旋律放进鼓和贝斯的节拍里。','第 5 小节怎么数','嘴里匀速数“一和二和三和四和”。只在一、二、三、三后面的“和”、四拨弦。先拍腿，再弹一根空弦，最后加左手。','一换弦就停下来','单独练 1 弦空弦 → 2 弦 3 品 → 2 弦空弦。先不计时，再跟 44 BPM。只把换弦前后各一拍接回原曲。'],
+[9,13,'弹节奏，也弹主旋律','认识四和弦循环，在第 5 把位弹出第一句 Solo。','听见和弦在换','先放练习 07 的伴奏，听每小节第 1 拍的低音 A、F、C、G。跟着说名字，再弹双音。重放一次，用嘴唱毕业曲第一句。','和弦转换慢半拍','把每个和弦减到一根最低音。能准时落下后加第二根弦，再加完整和弦。主课能按时弹双音就可以继续。'],
+[14,17,'让旋律听起来像在说话','弹完前 8 小节，听清楚长音、短音和停顿。','只改一个地方','先逐音拨一次，再把第 7 小节开头的 3 弦 5 → 7 品改成滑音。录两遍对照。新动作如果挤掉下一拍，就先保留逐音拨。','勾弦时下一根弦也响','食指先按住较低品。高品手指只做很小的离弦动作，用食指侧面轻贴相邻细弦止音。先慢练两音。'],
+[18,21,'听着乐队把四句接起来','能从每个句头进拍，完整弹完 16 小节。','听懂尾声的信号','第 13 小节像开头，第 15 小节却提前换到 G。先跟低音唱 A、F、G、A，再弹旋律。第 16 小节回到 4 弦 7 品，足足留四拍。','一错就找不到后面','保持脚打拍，先把弦捂住。找下一句第一拍重新加入。练习时故意空掉第 8 小节，试着从第 9 小节回来。'],
+[22,26,'完成一遍自己的演奏','跟纯伴奏录下整首，再把拆句方法用到喜欢的歌里。','听自己的录音','第一遍只听有没有抢拍。第二遍听每次换弦有没有多响一根。第三遍听四个句尾的长短。只圈一个位置，第二天先修它。','有示范就会，关掉就忘','播放一句，停下来哼，背出第一个音和最后一个音。再放同一句的纯伴奏。仍接不上就缩到两小节，保留四拍预备声。']
+];
+// 曲目、起止小节、起练速度、主题、基本功、应用、检查。
+const weeks=[
+['open',1,2,60,'调音和第一拍','先认最粗的 6 弦和最细的 1 弦。调好六根弦，放松肩膀，轻握拨片。','只拨 1 弦空弦，一拍一下。每弹 4 拍就轻触止音，休息一小节再进。','能独立调音。60 BPM 连续 16 拍，不碰 2 弦。'],
+['one',1,2,48,'按品和停音','用食指按 1 弦 3 品，无名指按 5 品。先分别弹响，再练空弦、3 品、5 品。','练《窗边》前两小节。第 2 小节的 5 品留两拍，第 4 拍碰弦止音。','50 BPM 连弹两遍，长音够长，停顿无杂音。'],
+['cross',1,2,48,'换弦时收住余音','在 2 弦、1 弦上分别弹空弦和 3 品。先看拨片走多远，再把动作缩短。','弹练习 03。向细弦移动时用拨弦手掌侧轻碰刚才的粗弦。另练《窗边》后两小节。','52 BPM 弹三遍换弦练习，至少两遍没有重叠声。'],
+['one',1,4,50,'完成《窗边》','先跟预备声点头。能哼完四小节，再练第 2 小节末尾的休止接第 3 小节。','示范跟弹两遍，改成只听伴奏。录下整首，听最后一拍有没有真正停住。','56 BPM 连弹两轮，不停拍。最后一拍安静。'],
+['eight',1,2,44,'一拍里放两个音','一拍分两半，向下、向上各拨一下。拨片尖只越过琴弦一点，别用力勾。','练习 04 先做第 1 小节，再加第 2 小节换弦。另用 3 分钟给《末班车》拍手数拍。','50 BPM 连续四小节，上拨和下拨一样清楚。'],
+['mini',1,4,48,'学会《末班车》前半段','2 弦 1 品用食指、3 品用无名指。按住 1 品，再落下无名指，手掌保持松弛。','先练第 1–2 小节，再练第 3–4 小节。第 4 小节只拨一次，数到 4 收声。','54 BPM 不看拨弦手弹完前四小节两次。'],
+['mini',5,8,46,'跨弦的两个半拍','把第 5 小节第 3 拍单拿出来。下拨 1 弦空弦，上拨 2 弦 3 品，第 4 拍回 2 弦空弦。','第 7 小节留意 1 弦 2 品，用中指按。分两小节学完，再把第 4、5 小节相接。','54 BPM 后半段两遍，两个半拍间隔均匀。'],
+['mini',1,8,54,'第一次只跟乐队弹','先唱第 1、5 小节，找出节奏差别。用第 4 小节的空拍提前准备后一句。','先跟示范，再切到只听伴奏。第 5 天录一遍整曲，听旋律有没有被鼓声带跑。','60 BPM 弹完 8 小节，中途不停。稳定后试 64。'],
+['power',1,4,48,'两个音也能伴奏','先只弹每个和弦最粗的有效弦。再加紧邻的细弦，练 A5、F5、C5、G5。','先在每小节第 1 拍下扫两弦。换得过来再加第 3 拍。弹完轻松减压，止住杂弦。','52 BPM 连续两轮，四次换位不丢第一拍。'],
+['chord',1,4,48,'开放和弦与四拍循环','学 Am → Fmaj7 和 C → G 两组。按好后逐弦检查。换和弦时先瞄准最低音。','每小节第 1 拍扫一次，第 3 拍可再扫。换不过来就弹练习 06，完整按法留到选练。','54 BPM 用双音或开放和弦完成四轮，换和弦不多等一拍。'],
+['scale',1,2,48,'把旋律搬到第 5 品','看指板图，找到 4 弦 7 品和 1 弦 5 品的两个 A。每根弦单独走，再接到下一根。','练习 08 上行两小节。每次说出弦号和品位，再试着唱音名 A、C、D、E、G、A、C。','52 BPM 弹三次，能独立找到高低两个 A。'],
+['scale',1,4,50,'从音阶里挑出旋律','练上下行，把手指留在弦附近。换到细弦时手掌侧跟上去，压住闲置的粗弦。','弹完音阶后改选毕业曲 1–2 小节。只用 E、G、A、C 四个音，听示范后试着接最后一个 A。','56 BPM 音阶往返两轮，能哼弹开头三个音。'],
+['solo',1,4,48,'第一句 · 让听众记住主题','只练 2 弦 5、8 品到 1 弦 5 品。1 弦 5 品的 A 要响到小节结束。','分成 1–2、3–4 两组。先不看谱唱，再接成一句。第 2、4 小节都在第 4 拍休止。','56 BPM 对着伴奏弹完第一句两次，休止清楚。'],
+['link',1,2,46,'滑音与击弦','3 弦 5 品拨响，保持轻压滑到 7 品。再练 2 弦 5 品拨响，小指击下 8 品。','先听对照音。回到毕业曲第 1 小节，任选一遍把 E 到 G 改成击弦，下一拍准时到 A。','两种动作各试五次，至少三次第二音清楚。'],
+['solo',5,6,46,'第二句 · 在弱拍接进来','在 2 弦 5、8 品练击弦和勾弦，低品手指先按好。做几次就放松。','第 5 小节数“一、二和、三、四”。“和”上弹 1 弦 5 品。第 6 小节第一音留两拍。','52 BPM 连三遍，两个半拍没有挤成一团。'],
+['solo',7,8,46,'落在长音上','先逐音拨第 7 小节。稳后试把开头的 3 弦 5 品滑向 7 品，第二拍到位。','第 8 小节先把 D 直直弹够三拍，再试后两拍轻揉。最后一拍完全收住。','54 BPM 第 7–8 小节三遍，停音准确。揉弦可选。'],
+['solo',1,8,52,'把前两句接起来','循环第 4–5 小节和第 6–7 小节，每处慢弹三遍。错了继续数拍，下一小节接上。','唱出两句开头的不同，再用纯伴奏录前八小节。只保留不影响节奏的装饰。','60 BPM 完成前半首，只有伴奏也能独立进拍。'],
+['solo',9,12,46,'第三句 · 把旋律推高','先练第 9 小节的 1 弦 5、8 品。第 10 小节两个长音各两拍，第二个略微突出。','第 11 小节“二和”从 1 弦换到 2 弦。第 12 小节第 4 拍留白，先在心里唱下一句。','54 BPM 连弹第三句两轮，四小节拍数正确。'],
+['solo',13,16,46,'第四句 · 回到低音 A','前两拍和开头一样。单练第 15 小节末的 3 弦 5、7 品，接 4 弦 7 品。','无名指可从 3 弦 7 品轻抬移到 4 弦 7 品，先慢练止音。结尾弹低音 A，数满四拍。','54 BPM 从第 13 小节进两遍，末音不缺拍。'],
+['solo',9,16,52,'后半段的强弱','第三句略增强，第四句收回来。先用同一个音练轻、重两种力度，再弹旋律。','练第 12–13 小节的停与进。选练可听练习 10 做半音推弦，手紧就改为直接弹目标音。','60 BPM 后八小节两遍，能听出第三句更突出。'],
+['solo',1,16,54,'第一次完整合奏','先从第 1、5、9、13 小节分别起弹，再专练第 8–9 与第 12–13 小节。','跟示范完整弹一遍，再只听伴奏录一遍。写下最容易丢拍的两个小节。','60 BPM 完整弹完，出错能在下一句回来。'],
+['solo',1,16,60,'从慢速到稳定','挑最难两小节，连续三次正确再加 2 BPM。加速后若动作变大，退回原速。','两小节过关再弹四小节。把最难一句的稳定速度当整首速度，每天至多提两档。','64 BPM 录两遍，至少一遍完整且没有重来。'],
+['solo',1,16,62,'把示范声关掉','听第 1 和第 13 小节，闭眼唱出接下来的差别。只看句头提示，尽量少盯谱。','取消拍点声，听鼓的第 2、4 拍。刻意空过第 8 小节，靠耳朵找回第 9 小节。','66 BPM 只听伴奏，四次句头都踩准。'],
+['solo',1,16,64,'留下自己的处理','只选一个地方加滑音、击弦或轻揉。先录原版，再录变化版，留下好听的一版。','另选喜欢的慢歌，找一段能哼的两小节。只用 1、2 弦试出前 3 个音，按原节奏弹。','68 BPM 连贯演奏。能说出自己改了哪一拍。'],
+['solo',1,16,68,'模拟一次录制','调音，平衡伴奏和琴声。先录 10 秒回放，确认能听清每次拨弦，再开始整首。','关闭循环和示范，预备四拍后一遍录完。每天最多三次完整录音，余下时间修一个卡点。','70–72 BPM，三遍里两遍能从头弹到尾。'],
+['solo',1,16,72,'毕业录音','用慢速弹一遍最难两小节。完整演奏前放松手腕，唱一遍四个句头。','只放伴奏，录一次完整的 16 小节。对照手册末页自评。稳定后再试 76 BPM。','目标 72–76 BPM，四句不断拍。60–68 BPM 稳定版也值得保留。']
+];
+const tune=[0,64,59,55,50,45,40];
+function notes(token){
+ if(chords[token])return [...chords[token]].flatMap((c,i)=>c==='x'?[]:[[6-i,+c]]);
+ return /^\d+$/.test(token)?[[+token[0],+token.slice(1)]]:[];
+}
+const voicing={Am:[33,48,52,57,60],Fmaj7:[29,48,52,57,60],C:[36,48,52,55,60],G:[31,47,50,55,59],Em:[28,47,52,55,59],D:[38,45,50,54,57]};
+const cache=new Map();
+function sample(ctx,kind,midi=0){
+ const sr=ctx.sampleRate,key=[sr,kind,midi].join('/');
+ if(cache.has(key))return cache.get(key);
+ const len={pick:6,rhythm:4,pad:6,bass:4.5,kick:.34,hat:.13,snare:.25,click:.063}[kind];
+ const buf=ctx.createBuffer(1,Math.ceil(len*sr),sr),a=buf.getChannelData(0);
+ let seed=58271+midi*7,prev=0,smooth=0;
+ const hz=440*2**((midi-69)/12),twopi=2*Math.PI;
+ const sin=Math.sin,exp=Math.exp;
+ for(let i=0;i<a.length;i++){
+  const t=i/sr,x=twopi*hz*t;
+  seed=seed*16807%2147483647;
+  let noise=seed/1073741824-1,hi=noise-prev;prev=noise;smooth+=.21*(noise-smooth);
+  if(kind==='pick'||kind==='rhythm'){
+   const lead=kind==='pick',p=x+.12*(1-exp(-t*25))+(lead?.075*sin(31*t)*Math.min(1,t*t*2):0);
+   const tone=sin(p)*.82+sin(2.0001*p)*.44*exp(-t*1.7)+sin(3.0006*p)*.29*exp(-t*2.8)+sin(4.001*p)*.16*exp(-4*t)+sin(5.003*p)*.11*exp(-t*6)+sin(7.007*p)*.092*exp(-t*12);
+   a[i]=(Math.tanh((lead?1.45:1.08)*tone)+.19*smooth*exp(-t*60))*Math.min(1,t*470)*(.67*exp(-t*(lead?.69:1.38))+.33*exp(-t*10));
+  }else if(kind==='bass'){
+   const p=x+.4*(1-exp(-23*t));a[i]=Math.tanh(.94*sin(p)+.42*sin(p*2)*exp(-t*1.75)+.19*sin(p*3)*exp(-t*3.2))*Math.min(t*170,1)*exp(-t*.83);
+  }else if(kind==='pad'){
+   a[i]=(.45*sin(x)+.37*sin(x*1.0025)+.18*sin(2*x))*Math.min(t*7,1)*exp(-t*.31);
+  }else if(kind==='kick')a[i]=sin(twopi*(48*t+2.2*(1-exp(-46*t))))*exp(-t*16)+hi*.038*exp(-t*320);
+  else if(kind==='snare')a[i]=(.43*noise+.28*smooth)*exp(-t*20)+.38*sin(twopi*182*t)*exp(-27*t);
+  else if(kind==='hat')a[i]=hi*.54*exp(-t*42);
+  else if(kind==='click')a[i]=sin(x)*exp(-t*67)*Math.min(1,t*1200);
+ }
+ cache.set(key,buf);return buf;
+}
+function mixer(ctx,dest){
+ const bus=ctx.createGain(),echo=ctx.createDelay(),feed=ctx.createGain(),low=ctx.createBiquadFilter();
+ bus.gain.value=.76;bus.connect(dest);echo.delayTime.value=.143;feed.gain.value=.105;low.frequency.value=2600;
+ echo.connect(low);low.connect(feed);feed.connect(bus);
+ function hit(kind,pitch,time,duration,velocity,wet=false){
+  const src=ctx.createBufferSource(),g=ctx.createGain();
+  src.buffer=sample(ctx,kind,pitch);src.connect(g);g.connect(bus);if(wet)g.connect(echo);
+  let end=time+Math.min(duration,src.buffer.duration),tail=Math.min(.045,duration*.27);
+  g.gain.setValueAtTime(velocity,time);g.gain.setValueAtTime(velocity,end-tail);g.gain.linearRampToValueAtTime(0,end);
+  src.start(time);src.stop(end+.003);
+ }
+ function count(time,q){for(let i=0;i<4;i++)hit('click',i===0?87:80,time+i*q,.06,.35)}
+ function bar(s,index,t,q,mode,tick){
+  const cells=s.bars[index],ch=s.harmony[index],last=(s===songs.solo||s===songs.mini)&&index===s.bars.length-1;
+  if(mode==='all'||mode==='lead'){
+   cells.forEach((token,k)=>{
+    let n=1;while(cells[k+n]==='.')n++;
+    const group=notes(token);
+    group.forEach(([str,f],j)=>hit('pick',tune[str]+f,t+k*q/2+j*.012,n*q/2-.012*j,(group.length>1?.31/group.length**.63:.405)*(k%2?.82:k===0?1:.94),s.band));
+   });
+  }
+  if((mode==='band'||mode==='all')&&ch){
+   const [root,...keys]=voicing[ch];
+   keys.forEach((n,j)=>hit('pad',n,t+j*.009,4*q-.01*j,.039));
+   const order=index%2?[0,2,1,3,2,1]:[0,1,2,3,1,2];
+   (last?[0]:[0,1,2,3,5,6]).forEach((k,i)=>hit('rhythm',keys[order[i]],t+k*q/2,Math.min(4-k/2,1.55)*q,k===0?.103:.079,true));
+   hit('bass',root,t,q*(last?4:1.5),.286);
+   if(!last){
+    hit('bass',root+7,t+1.5*q,.5*q,.17);hit('bass',root,t+2*q,1.45*q,.245);
+    if(index%2===1)hit('bass',root+12,t+3.5*q,.5*q,.132);
+   }
+   for(let k=0;k<(last?1:8);k++){
+    const u=t+k*q/2;
+    hit('hat',0,u,.12,k%2?.039:.065);
+    if(k===0||k===4||k===3&&index%2)hit('kick',0,u,.34,k===0?.31:.243);
+    if(k===2||k===6)hit('snare',0,u,.24,.212);
+   }
+  }
+  if(tick||mode==='click')for(let i=0;i<4;i++)hit('click',i===0?87:80,t+i*q,.056,mode==='click'?.31:.145);
+ }
+ return {bar,count,bus};
+}
+let context=null,run=null;
+const currentSong=()=>songs[$('song').value];
+function stop(message='已停止。重新开始时先听四拍。'){
+ if(run){clearInterval(run.timer);cancelAnimationFrame(run.frame);run.sound.bus.disconnect();run=null}
+ $('play').textContent='▶　开始';$('status').textContent=message;
+ document.querySelectorAll('.on,.current').forEach(e=>e.classList.remove('on','current'));
+}
+function adjust(){if(run)stop('设置已更改，按开始重新进入。')}
+async function play(){
+ if(run){stop();return}
+ if(window.innerWidth<=730)$('play').scrollIntoView({block:'start'});
+ try{
+ context??=new (window.AudioContext||window.webkitAudioContext)();
+ if(context.state!=='running')await context.resume();
+ if(run)return;
+ const s=currentSong(),lo=+$('lo').value-1,hi=+$('hi').value-1,num=hi-lo+1,q=60/(+$('tempo').value);
+ const mix=$('mix').value,loop=$('loop').checked,tick=$('tick').checked;
+ const sound=mixer(context,context.destination),start=context.currentTime+.14,first=start+4*q;
+ sound.count(start,q);
+ let next=0,old=-999;
+ run={sound};
+ function schedule(){
+  while(first+4*q*next<context.currentTime+1.1&&(loop||next<num)){
+   sound.bar(s,lo+(next%num),first+4*q*next,q,mix,tick);next++;
+  }
+ }
+ function update(){
+  if(!run)return;
+  let step=Math.floor((context.currentTime-first)*2/q);
+  if(!loop&&step>=num*8){stop('这一遍弹完了。听听句尾有没有留够拍。');return}
+  if(old!==step){
+   old=step;
+   if(step<0)$('status').textContent=step< -8?'准备…':'预备　'+(Math.floor((step+8)/2)+1)+'　/　4';
+   else{
+    const idx=lo+Math.floor(step/8)%num,k=step%8,token=s.bars[idx][k],ch=s.harmony[idx];
+    const desc=token==='.'?(s.bars[idx].slice(0,k).filter(x=>x!=='.').pop()==='r'?'休止':'保持'):token==='r'?'休止':chords[token]?token:token[0]+' 弦 '+(+token.slice(1)===0?'空弦':token.slice(1)+' 品');
+    $('status').textContent='第 '+(idx+1)+' 小节　'+(ch?ch+'　':'')+(1+Math.floor(k/2))+(k%2?' 和':' 拍')+'　·　'+desc;
+    if(k===0||!$('b'+idx)?.classList.contains('current')){
+     document.querySelectorAll('.current').forEach(e=>e.classList.remove('current'));
+     if(!$('b'+idx))drawScore(idx);
+     $('b'+idx).classList.add('current');
+    }
+    document.querySelectorAll('.cursor.on').forEach(e=>e.classList.remove('on'));
+    $('b'+idx).querySelectorAll('.cursor')[k].classList.add('on');
+   }
+  }
+  run.frame=requestAnimationFrame(update);
+ }
+ run.timer=setInterval(schedule,110);schedule();update();$('play').textContent='■　停止';
+ }catch(e){stop('声音未能启动，请用新版 Safari 或 Chrome 浏览器打开。');console.error(e)}
+}
+const ink='#142f36',rust='#a43d19',sea='#006d64',mint='#e6f3ec',sand='#fff0dc';
+const line=(x,y,X,Y,c='#93aaa6',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const label=(x,y,t,size=14,c=ink,weight=500,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+c+'" font-weight="'+weight+'">'+t+'</text>';
+const rect=(x,y,w,h,c,r=0,cl='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" class="'+cl+'"/>';
+const svg=(w,h,desc,body,atts='')=>'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+desc+'" viewBox="0 0 '+w+' '+h+'" '+atts+'>'+body+'</svg>';
+function bridge(){
+ let b='<circle cx="322" cy="94" r="71" fill="#f7ad70"/>';
+ for(let i=0;i<6;i++){
+ const y=49+i*13;
+ b+='<path d="M0 '+(y+52)+' Q104 '+(y+45)+' 166 '+(y-6)+' Q276 '+(y+55)+' 403 '+(y-27)+' Q448 '+(y+10)+' 500 '+(y+12)+'" fill="none" stroke="#60988e" stroke-width="1.8"/>';
+ }
+ b+=line(166,26,166,162,'#94cbbb',6)+line(403,6,403,162,'#94cbbb',6)+line(80,142,500,142,'#94cbbb',3);
+ return svg(500,154,'六根弦与落日',b,'aria-hidden="true"');
+}
+function tab(s,idx,live=false,compact=false){
+ const cells=s.bars[idx],h=s.harmony[idx];
+ let b=rect(0,0,400,171,'#ffffff')+rect(0,0,400,27,mint)+label(12,19,pad(idx+1),15,sea,700,'start')+label(54,19,h,15,ink,700,'start');
+ let desc='第'+(idx+1)+'小节 '+h;
+ const x=k=>61+k*44,y=i=>60+19*i;const strings=compact?4:6;
+ for(let k=0;k<8;k++){
+  if(live)b+=rect(x(k)-21,27,42,143,'transparent',4,'cursor');
+  const strong=k%2===0;
+  b+=label(x(k),45,strong?1+k/2:'&amp;',strong?14:12,strong?sea:'#6c827c',600);
+  if(strong)b+=line(x(k)-22,29,x(k)-22,163,'#dce8e4',1);
+ }
+ for(let i=0;i<strings;i++)b+=label(15,y(i)+4,i+1,13,ink,600)+label(29,y(i)+4,'eBGDAE'[i],11,sea,600)+line(39,y(i),391,y(i),'#77908d',.7+i*.14);
+ b+=line(39,60,39,y(strings-1),ink,1.3)+line(391,60,391,y(strings-1),ink,1.3);
+ let prev=[],rest=false;
+ cells.forEach((t,k)=>{
+  const X=x(k);
+  if(t==='r'){
+   rest=true;prev=[];b+=rect(X-13,51,26,compact?75:111,sand,4)+label(X,compact?95:113,'休',15,rust,700);desc+=' 休止';
+  }else if(t==='.'){
+   if(!rest)prev.forEach(([a])=>{b+=line(X-31,y(a-1),X+11,y(a-1),sea,2.7)});
+  }else{
+   prev=notes(t);rest=false;
+   prev.forEach(([a,f])=>{const Y=y(a-1);b+=rect(X-11,Y-9,22,18,ink,4)+label(X,Y+5.1,f,15,'#fff',700);desc+=' '+a+'弦'+f+'品'});
+  }
+ });
+ return svg(400,compact?133:171,desc,b,'class="bar"'+(live?' id="b'+idx+'"':''))
+}
+function box(){
+ let b=rect(0,0,420,214,'#f2f7f3',9);
+ for(let k=0;k<=4;k++){
+  b+=line(57+84*k,37,57+84*k,194,'#90aaa4',2.5);
+  if(k<4)b+=label(99+84*k,22,(5+k)+' 品',14,ink,600)
+ }
+ const name=[['A','','','C'],['E','','','G'],['C','','D',''],['G','','A',''],['D','','E',''],['A','','','C']];
+ for(let i=0;i<6;i++){
+ const y=48+27*i;
+ b+=label(30,y+5,(i+1)+' 弦',14,ink)+line(57,y,393,y,ink,.8+i*.29);
+ name[i].forEach((n,k)=>{
+ if(!n)return;
+ let core=i<3||i===3&&k===2;
+ b+=rect(85+84*k,y-11.5,28,23,core?(n==='A'?rust:sea):'#d2e0dd',10)+label(99+84*k,y+5,n,15,core?'white':ink,700);
+ })
+ }
+ return svg(420,214,'A 小调五声音阶第 5 把位，橙色为本曲主音，浅色为扩展音',b);
+}
+function chordMap(keys){
+ let b='';
+ keys.forEach((key,i)=>{
+  let x=16+108*i;
+  b+=label(x+36,18,key,17,ink,700);
+  for(let k=0;k<6;k++){
+   b+=line(x+k*14,48,x+k*14,148,'#6c827c',1.3-.1*k);
+   const n=chords[key][k];b+=label(x+k*14,40,n==='x'?'×':n==='0'?'0':'',13,sea,600);
+  }
+  for(let k=0;k<=5;k++)b+=line(x,48+k*20,x+70,48+k*20,'#6c827c',k===0?3:1);
+  [...chords[key]].forEach((f,k)=>{
+   if(+f>0)b+=rect(x+14*k-7,41+20*(+f-.5),14,14,sea,7)+label(x+14*k,52+20*(+f-.5),fingers[key][k],11,'white',700)
+  });
+  b+=label(x+36,168,chords[key],13,ink,600);
+ });
+ return svg(430,176,'从粗弦到细弦的按法 '+keys.map(k=>k+chords[k]).join(' '),b)
+}
+function section(head,body){return '<section><h3>'+head+'</h3>'+body+'</section>'}
+const setup=[
+ ['01　调音和音量','调音器设 A = 440 Hz。由粗到细依次是 6 弦 E、5 弦 A、4 弦 D、3 弦 G、2 弦 B、1 弦 E。一次拨一根，小幅转对应旋钮，指针对中就停。弦太紧或不确定音区时先请琴行帮忙。'],
+ ['02　坐稳再动手','坐在稳固椅子前半部，双脚着地，琴颈略向上。接线前先关小音量，用干净音色（Clean）、低增益，慢慢开到舒适音量。先不加延迟和混响。'],
+ ['03　两只手各管什么','以右手拨弦为例。拇指和弯曲的食指夹住拨片，露尖约 2–3 毫米，手腕小幅摆动。左手拇指轻靠琴颈背面，指尖靠近目标品丝的琴头一侧，别压金属条。'],
+ ['04　六线谱从左往右读','最上行是 1 弦，最下行是 6 弦。0 表示不按弦，3 表示从琴头数到第 3 品。数字同一列就一起弹。每小节 4 拍，每拍两格。“&amp;”是后半拍，粗绿线让音继续响，“休”要把声音截住。']
+];
+const caution='前两周可把实际弹奏缩到 15–25 分钟，剩余时间用来听、数拍和看谱。每练 10–15 分钟松手活动一下。刺痛、麻木或手腕疼就停，持续不适请找专业人士。';
+const day=[['05','准备','调音、坐稳，轻拨空弦。'],['10','手上动作','练本周基本功，每次解决一个动作。'],['10','节奏和听力','先数或唱，再打拍。中间放松 2 分钟。'],['15','曲子','听示范、拆两小节、接回伴奏。中途松手休息。'],['05','回放','录最后一遍，写下速度和明天先修的一个地方。']];
+const weekflow='第 1 天听示范，拆成短句，唱会再动手。第 2 天只修最难两拍。第 3 天接前后小节。第 4 天关掉示范，跟伴奏或节拍器弹。第 5 天录音验收。第 6 天可重弹旧曲或试喜欢的歌，至少留 1 天休息。';
+const extra='有 60 分钟时，多出的 15 分钟可用 5 分钟听写或哼唱、5 分钟复习旧曲、5 分钟自由弹奏。忙时只做调音 3 分钟、难点 7 分钟、跟弹 5 分钟。';
+const speedRule='BPM 是每分钟的拍数，60 BPM 就是一秒一拍。连续三遍节奏稳、声音清楚、手放松，再加 2 BPM。连续两遍出错，退 4–6 BPM 或只练两拍。验收没过就多留两三天，不赶进度。';
+const hand='和弦图从左到右是 6 弦至 1 弦。× 不弹，0 为空弦。圆点数字为手指，1 食、2 中、3 无名、4 小指。图下六位数才是品位。双音按法是简化伴奏。';
+const scaleNotes='从 4 弦 7 品 A 出发。3 弦 5、7 品是 C、D，2 弦 5、8 品是 E、G，1 弦 5、8 品是 A、C。先练深色七点。浅色点可以以后再学。';
+const tech=[
+ ['止音','要停时，按弦指松压但仍碰弦，空弦则用拨弦手轻触。用掌侧照顾闲置粗弦，按弦指侧面轻碰闲置细弦。'],
+ ['滑音','拨 3 弦 5 品，指尖不离弦，轻压着滑到 7 品。听第二个音是否准时到达，别再拨一次。'],
+ ['击弦、勾弦','拨响 2 弦 5 品，小指击下 8 品。反向时食指留在 5 品，拨响 8 品后，小指轻带离弦，让 5 品发声。'],
+ ['揉弦','先让原音稳定，再用小幅度的腕部转动把音推高一点、回到原音。先练慢而均匀的两次，放松优先。'],
+ ['半音推弦 · 选练','先听 2 弦 8 品作参照。用无名指按 7 品，中指在后面辅助，轻轻向粗弦一侧推到参照音高。先止音再放回。吃力就跳过。']
+];
+$('start').innerHTML=setup.map(([a,b])=>section(a,'<p>'+b+'</p>')).join('')+'<p class="highlight">'+caution+'</p>';
+$('routine').innerHTML=day.map(([t,h,p])=>'<p><b>'+t+' 分钟 · '+h+'</b>　'+p+'</p>').join('')+'<p>'+extra+'</p><p>'+weekflow+'</p><p class="highlight">'+speedRule+'</p>';
+$('ref').innerHTML=section('毕业曲的七个位置',box()+'<p>'+scaleNotes+'</p>')+section('伴奏图',chordMap(['Am','Fmaj7','C','G'])+chordMap(['A5','F5','C5','G5'])+'<p>'+hand+'</p>')+tech.map(([h,t])=>section(h,'<p>'+t+'</p>')).join('');
+document.querySelector('.banner').insertAdjacentHTML('afterbegin',bridge());
+const opts=(arr)=>arr.map(([v,k])=>'<option value="'+v+'">'+k+'</option>').join('');
+$('song').innerHTML=opts(Object.entries(songs).map(([k,s])=>[k,s.name]));
+$('week').innerHTML=opts(weeks.map((w,i)=>[i,'第 '+pad(i+1)+' 周　'+w[4]]));
+$('grid').innerHTML=weeks.map((w,i)=>'<button data-i="'+i+'">'+pad(i+1)+'　'+w[4]+'</button>').join('');
+function drawScore(idx=+$('lo').value-1){
+ const start=+$('lo').value-1,end=+$('hi').value-1;
+ let a=start+Math.floor((idx-start)/2)*2;
+ $('score').innerHTML=tab(currentSong(),a,true)+(a<end?tab(currentSong(),a+1,true):'');
+ $('pages').textContent='谱面 '+(a+1)+(a<end?'–'+(a+2):'')+' / '+currentSong().bars.length+' 小节';
+ $('before').disabled=a===start;$('after').disabled=a+2>end;
+}
+$('score').insertAdjacentHTML('afterend','<div class="row spread"><button id="before">上一行</button><span id="pages" class="sub"></span><button id="after">下一行</button></div>');
+for(const [id,delta] of [['before',-2],['after',2]])$(id).onclick=()=>{adjust();drawScore(+$('score').firstElementChild.id.slice(1)+delta)};
+function speed(n){adjust();$('tempo').value=n;$('bpm').textContent=$('tempo').value}
+function range(a,b){
+ stop('预备四拍后，从第 '+a+' 小节进入。'+($('loop').checked?'循环时不重复预备声。':''));
+ $('lo').value=a;$('hi').value=b;drawScore();
+}
+function loadSong(key,a=1,b=null,bpm=null){
+ const s=songs[key],n=s.bars.length;
+ $('song').value=key;$('lo').innerHTML=$('hi').innerHTML=opts(seq(n).map(i=>[i+1,i+1]));
+ $('mix').options[0].textContent=s.band?'示范 ＋ 伴奏':'吉他示范';
+ $('mix').options[2].disabled=!s.band;
+ $('mix').options[1].disabled=!s.band;
+ $('mix').options[1].hidden=$('mix').options[2].hidden=!s.band;
+ $('reloadWeek').hidden=key===weeks[+$('week').value][0];
+ $('mix').value='all';$('tick').disabled=false;$('tick').checked=true;$('loop').checked=(b??n)-a<8;
+ $('tips').textContent=s.tips;
+ const groups=n===16?[[1,4],[5,8],[9,12],[13,16],[1,16]]:n===8?[[1,4],[5,8],[1,8]]:n===4?[[1,2],[3,4],[1,4]]:[];
+ $('presets').innerHTML=groups.map(([x,y],i)=>'<button data-range="'+x+','+y+'">'+(i===groups.length-1?'全曲':x+'–'+y+' 小节')+'</button>').join('');
+ $('presets').hidden=!groups.length;speed(bpm??s.bpm);range(a,b??n);
+}
+function loadWeek(idx){
+ const [song,a,b,bpm,head,task,apply,target]=weeks[idx];
+ $('week').value=idx;$('prev').disabled=!idx;$('next').disabled=idx===25;
+ $('lesson').innerHTML=section('基本功',task)+section('放进音乐里',apply);
+ $('goal').textContent='本周过关　'+target;
+ $('help').open=idx===0;
+ const stage=stages.find(s=>s[0]<=idx+1&&idx+1<=s[1]);
+ $('coach').innerHTML=section(stage[4],'<p>'+stage[5]+'</p>')+section(stage[6],'<p>'+stage[7]+'</p>');
+ document.querySelectorAll('#grid button').forEach((el,i)=>el.classList.toggle('chosen',idx===i));
+ loadSong(song,a,b,bpm);
+ try{localStorage.setItem('bridge26-week',idx)}catch{}
+}
+$('lo').onchange=()=>range(+$('lo').value,Math.max(+$('hi').value,+$('lo').value));
+$('hi').onchange=()=>range(Math.min(+$('lo').value,+$('hi').value),+$('hi').value);
+$('presets').onclick=e=>{if(e.target.dataset.range)range(...e.target.dataset.range.split(',').map(Number))};
+$('grid').onclick=e=>{if(e.target.dataset.i){loadWeek(+e.target.dataset.i);window.scrollTo(0,0)}};
+$('minus').onclick=()=>speed(+$('tempo').value-2);$('plus').onclick=()=>speed(+$('tempo').value+2);
+$('tempo').oninput=()=>speed(+$('tempo').value);
+$('week').onchange=()=>loadWeek(+$('week').value);$('prev').onclick=()=>loadWeek(+$('week').value-1);$('next').onclick=()=>loadWeek(+$('week').value+1);
+$('song').onchange=()=>loadSong($('song').value);
+$('preview').onclick=()=>{loadSong('solo');$('reloadWeek').hidden=false;$('tick').checked=false;$('room').scrollIntoView();play()};
+$('play').onclick=play;
+$('reloadWeek').onclick=()=>{loadWeek(+$('week').value);$('room').scrollIntoView()};
+$('mix').onchange=()=>{adjust();$('tick').disabled=$('mix').value==='click';if($('tick').disabled)$('tick').checked=true};
+$('loop').onchange=()=>range(+$('lo').value,+$('hi').value);
+$('tick').onchange=adjust;
+window.addEventListener('pagehide',()=>stop());
+let w=0;try{w=Number(localStorage.getItem('bridge26-week'))}catch{}
+loadWeek(weeks[w]?w:0);
+const printBars=(key,from,to,cl='')=>'<div class="printscore '+cl+'">'+seq(to-from+1).map(i=>{
+ const bar=tab(songs[key],from-1+i,false,cl==='full');
+ return cl?bar.replace('<svg ','<svg preserveAspectRatio="none" '):bar
+}).join('')+'</div>';
+const warm=(h,t,orange=false)=>'<div class="note '+(orange?'warm':'')+'"><h3>'+h+'</h3><p>'+t+'</p></div>';
+const pageTitle=(h,d)=>'<h1>'+h+'</h1><p class="deck">'+d+'</p>';
+const columns=(arr)=>'<div class="half">'+arr.join('')+'</div>';
+function printBook(){
+ let pages=[];
+ function page(label,tag,body){
+ pages.push('<article class="sheet"><header class="ph"><span class="eyebrow">ELECTRIC GUITAR　 /　 '+tag+'</span><span>'+label+'</span></header><div class="content">'+body+'</div><footer class="pf"><span>流行摇滚电吉他　 /　 26 周练习手册</span><span>'+pad(pages.length+1)+'　 /　 12</span></footer></article>');
+ }
+ page('学习路线　 /　 零基础','START HERE',
+ '<div class="banner">'+bridge()+'<div><div class="eyebrow">26 WEEKS　 /　 POP ROCK</div><h1>从第一声到第一首 Solo</h1><p>每周 5 天主课 ＋ 1 天选练　·　每天 45–60 分钟</p></div></div>'+
+ '<p><b>半年后的作品</b>　听完四拍预备声，跟着鼓、贝斯和和弦伴奏，独立弹完《风从桥上来》的 16 小节，录下一段约 50 秒的旋律。先求连贯，再把速度从 60 提到 72–76 BPM。</p>'+
+ '<h2>六个阶段　<span class="sub">从第 3 页开始，每阶段一页</span></h2>'+
+ stages.map(([a,b,h],i)=>'<div class="simple"><span>第 '+a+'–'+b+' 周</span><b>'+['弹响第一首歌','跨弦与交替拨弦','节奏伴奏与五声音阶','滑音、连音与停顿','完整合奏','录制自己的版本'][i]+'</b><span>'+['《窗边》单弦 4 小节，56 BPM','《末班车》双弦 8 小节，60 BPM','弹四和弦循环和毕业曲头 4 小节','毕业曲前 8 小节，60 BPM','不用示范，慢弹全曲 16 小节','目标 72–76 BPM，跟伴奏录音'][i]+'</span></div>').join('')+
+ '<h2>每天 45 分钟怎么练</h2>'+day.map(([t,h,p])=>'<div class="simple entry"><span>'+t+' 分钟</span><b>'+h+'</b><span>'+p+'</span></div>').join('')+
+ '<p style="margin-top:12px">'+extra+'</p>'+warm('每周怎么循环',weekflow)+
+ '<p class="short" style="margin-top:12px">第一次练琴看第 2 页。指板和和弦在第 9 页，三首曲谱在第 10–11 页。第 12 页可打印打卡。打开配套的 practice.html，选周次即可听示范、调速、循环和关掉主旋律。</p>');
+ page('第一堂课　 /　 45 分钟','FIRST SESSION',
+ pageTitle('今天先让一根弦响起来','准备好电吉他、拨片、调音器和能录音的手机。有音箱或耳机设备就用干净音色。')+
+ columns(setup.map(([h,p])=>section(h,'<p>'+p+'</p>')))+
+ '<h2>第一条练习　<span class="sub">01　空弦　 /　 60 BPM　 /　 4 拍预备</span></h2>'+printBars('open',1,2)+
+ '<p class="short" style="margin-top:7px">每个 0 都在最上面一行。数“一、二、三、四”，一拍向下轻拨一次。两小节共 8 下。</p>'+
+ [['00–10','调好音','按上方说明调音。用手指找到 1 弦，别急着按品。'],['10–15','先不拿琴','打开练习 01，听预备四拍，用手拍腿跟两轮。'],['15–25','试着拨弦','每次弹 4 下，休息 4 拍。再尝试连续弹 8 下。'],['25–30','松开双手','放下琴，听示范，注意每一下是否一样响。'],['30–40','跟拍录音','改用纯节拍器，试着连弹 16 拍。录一遍就好。'],['40–45','听一遍','听有无多余的弦声，写下明天先修的一件事。']].map(([t,h,d])=>'<div class="simple entry"><span>'+t+' 分</span><b>'+h+'</b><span>'+d+'</span></div>').join('')+
+ warm('速度由你掌握',speedRule)+warm('练习也包括休息',caution,true));
+ stages.forEach(([a,b,h,goal,ex,t,problem,fix],k)=>{
+ const buttons='<div class="stages">'+stages.map(([from,to],j)=>'<span class="'+(j===k?'active':'')+'">'+pad(from)+' – '+pad(to)+'</span>').join('')+'</div>';
+ page('第 '+a+'–'+b+' 周　 /　 阶段 '+(k+1),'PHASE '+pad(k+1),buttons+pageTitle(h,goal)+
+ '<div class="'+(b-a===4?'fiver':'four')+'">'+weeks.slice(a-1,b).map(([song,x,y,bpm,subject,action,apply,check],j)=>
+ '<section class="weekrow"><div class="nr"><small>WEEK</small>'+pad(j+a)+'</div><div><div class="row spread"><h3>'+subject+'</h3><span class="tag">练习 '+songs[song].name.slice(0,2)+'　/　第 '+x+'–'+y+' 小节　/　起练 '+bpm+' BPM</span></div><p>'+action+'</p><p>'+apply+'</p><p class="check"><b>过关　</b>'+check+'</p></div></section>').join('')+
+ warm(ex,t)+warm('卡住了？ '+problem,fix,true)+'</div>');
+ });
+ page('常用按法　 /　 随练随查','REFERENCE',
+ pageTitle('左手应该按在哪里？','品位从琴头往琴身数。先看图的方向，和弦图与六线谱的摆法不同。')+
+ columns([section('A 小调五声音阶 · 第 5 把位',box()),section('从主音 A 听起','<p>'+scaleNotes+'</p><p>这里用到 A、C、D、E、G 五种音。A 是回到家的感觉。试着停在 G，再停在 A，听听结尾有什么变化。</p>')])+
+ '<h2>用四组和弦弹伴奏</h2><p>'+hand+'</p>'+
+ columns([section('简化双音 · 练习 06',chordMap(['A5','F5','C5','G5'])),section('开放和弦 · 练习 07',chordMap(['Am','Fmaj7','C','G']))])+
+ '<p class="short">以 Am 为例，x02210 表示 6 弦不弹、5 弦空弦、4 弦和 3 弦按 2 品、2 弦按 1 品、1 弦空弦。用拨片从 5 弦轻扫向 1 弦。Fmaj7 只扫 4 弦至 1 弦，无需大横按。</p>'+
+ '<h2>让音与音接起来</h2>'+tech.map(([h,t])=>'<div class="simple" style="grid-template-columns:135px 1fr"><b>'+h+'</b><span>'+t+'</span></div>').join('')+
+ warm('示范里哪些音需要自己加动作？','练习 09、10 提供音高和节奏对照。录下自己的动作，听第二个音能否跟示范对上。'));
+ page('练习 02 ＋ 05　 /　 六线谱','FIRST SONGS',
+ '<div class="scoretitle"><h1>《窗边》</h1><b>02　 /　 56 BPM　 /　 4⁄4</b></div><p>先弹 1 弦空弦两次，再按 3 品、5 品。第 2、4 小节的最后一拍停住。</p>'+
+ printBars('one',1,4,'miniature')+
+ '<div class="scoretitle"><h2>《末班车》</h2><b>05　 /　 60–64 BPM　 /　 4⁄4</b></div><p>1 品用食指，2 品用中指，3 品用无名指。第 5 小节第 3 拍先下拨 1 弦，再上拨 2 弦。</p>'+
+ printBars('mini',1,8,'miniature')+'<p class="short" style="margin-top:9px">上方是伴奏和弦，弹旋律只看线上的数字。每拍两格，&amp; 念“和”。粗绿线表示延音，“休”停止发声。</p>');
+ page('练习 11　 /　 毕业曲六线谱','FINAL SOLO',
+ '<div class="scoretitle"><h1>《风从桥上来》</h1><b>Am　 /　 60 → 72 → 76 BPM　 /　 4⁄4</b></div><p>每四小节一句。5 品用食指、7 品用无名指、8 品用小指。第 16 小节的 A 持续四拍。</p>'+
+ printBars('solo',1,16,'full')+'<p class="short" style="margin-top:9px">本页只显示用到的 1–4 弦，5、6 弦不弹。四句从第 1、5、9、13 小节起。“休”停音。</p>');
+ page('记录与验收　 /　 可复印','PRACTICE LOG',
+ pageTitle('每周留下一段录音','每格代表一次练习，虚线格是选练日。记下最稳的速度，下一周从这个速度附近开始。')+
+ '<div><div class="logrow"><b>周</b><span>本周练习</span><span>BPM</span><span>过关</span><span>录音里听到什么？下次先练哪两拍？</span></div>'+
+ weeks.map((w,i)=>'<div class="logrow '+(stages.some(s=>s[1]===i+1)?'last':'')+'"><b>'+pad(i+1)+'</b><span class="squares">'+('<i></i>'.repeat(6))+'</span><span></span><span></span><span></span></div>').join('')+'</div>'+
+ warm('毕业录音 · 听四件事','① 四拍后准时进入，16 小节没有停下重来。② 最多两处明显错音，能在下一拍或下一句回来。③ 休止干净，最后一个 A 留满四拍。④ 只听伴奏也能弹清主题，第三句和尾句有强弱变化。先做到前 3 项，再打磨第 4 项。'));
+ $('book').innerHTML=pages.join('');
+}
+printBook();
+</script>
+</body>
+</html>
